@@ -1,0 +1,13 @@
+# dependencies & build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# environment
+.env
+.env.*
+!.env.example
+
+# logs & OS
+*.log
+.DS_Store
