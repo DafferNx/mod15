@@ -1,8 +1,6 @@
-# Starter Fallback: Task Manager (Modul 13)
+# Task Manager (Modul 13)
 
-Gunakan starter ini **hanya jika proyek Task Manager Anda sendiri belum berjalan** (misalnya login gagal atau `AiModule` dari materi belum ada). Memakai starter ini tidak mengurangi nilai Jurnal.
-
-Isi starter:
+Isi:
 
 | Folder | Isi |
 |---|---|
@@ -17,7 +15,7 @@ Data disimpan di **PostgreSQL**. Tabel `users` dan `tasks` dibuat otomatis saat 
 - PostgreSQL (sudah terpasang di komputer lab). Tanyakan password user `postgres` kepada asisten jika belum tahu.
 - Postman atau aplikasi sejenis untuk menguji endpoint
 
-## Menjalankan (sekitar 5 menit, tergantung kecepatan internet)
+## Menjalankan
 
 `npm install` mengunduh paket dari internet. Jika jaringan lab lambat, jalankan `npm install` di kedua folder segera setelah starter diterima, sebelum mengerjakan langkah lain.
 
@@ -34,7 +32,7 @@ CREATE DATABASE task_manager;
 
 Tabelnya tidak perlu dibuat manual.
 
-**1. Backend** (terminal pertama)
+**1. Backend** 
 
 ```bash
 cd backend
@@ -66,14 +64,7 @@ npm run dev
 
 Buka alamat yang tampil di terminal (biasanya `http://localhost:5173`), lalu login dengan `demo` / `demo123`.
 
-**3. Salin hasil TP Anda**
-
-| File TP | Taruh di |
-|---|---|
-| Soal 2: `suggest-priority.dto.ts` | `backend/src/ai/dto/suggest-priority.dto.ts` |
-| Soal 3 dan 5: `ai.utils.ts` | `backend/src/ai/ai.utils.ts` |
-
-**4. Buat repositori Git sendiri** (dibutuhkan untuk pengumpulan Jurnal)
+**3. Buat repositori Git**
 
 Dari folder utama starter (folder yang berisi `backend/` dan `frontend/`):
 
@@ -85,16 +76,6 @@ git commit -m "Starter fallback Modul 13"
 ```
 
 Lalu buat repositori kosong di GitHub/GitLab dan ikuti petunjuk push di sana. Cek juga dengan `git check-ignore backend/.env`; jika perintah itu mencetak `backend/.env`, artinya file tersebut sudah aman (diabaikan Git).
-
-## Tempat mengerjakan Jurnal
-
-| Jurnal | File | Penanda |
-|---|---|---|
-| Tugas 1: method `suggestPriority()` | `backend/src/ai/ai.service.ts` | komentar `Jurnal Tugas 1` |
-| Tugas 1: route `POST /ai/suggest-priority` | `backend/src/ai/ai.controller.ts` | komentar `Jurnal Tugas 1` |
-| Tugas 2: state, `handleSuggest()`, tombol, alasan AI (TODO 7) | `frontend/src/components/TaskForm.tsx` | tiga komentar `===== Jurnal Tugas 2` |
-
-Di `TaskForm.tsx`, variabel `title`, `description`, `priority`, `setPriority`, `token`, dan `API_URL` sudah tersedia dengan nama yang sama seperti di Jurnal.
 
 ## Endpoint yang sudah ada
 
@@ -122,6 +103,6 @@ Terminal akan menampilkan `Unable to connect to the database. Retrying...` diiku
 ## Penting
 
 - File `.env` **tidak boleh di-commit**. File ini sudah tercantum di `.gitignore`; periksa dengan `git status` sebelum push.
-- Opsi `synchronize: true` di `app.module.ts` membuat tabel otomatis mengikuti entity. Opsi ini praktis untuk praktikum, tetapi **jangan dipakai di aplikasi produksi** (gunakan migration).
+- Opsi `synchronize: true` di `app.module.ts` membuat tabel otomatis mengikuti entity.
 - Setiap kali `.env` diubah, restart backend (hentikan dengan `Ctrl+C`, lalu jalankan `npm run start:dev` lagi).
 - Jika frontend tidak bisa menghubungi backend karena backend tidak berjalan di port 3000, salin `frontend/.env.example` menjadi `frontend/.env` lalu sesuaikan `VITE_API_URL`.
